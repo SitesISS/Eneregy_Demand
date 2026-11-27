@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Demand Quiz</title>
+<meta name="description" content="IGCSE Environmental Management 0680: a 20-question quiz on the factors affecting demand for energy.">
+<style>
+:root{
+  --bg:#f4f7f7; --surface:#ffffff; --sunk:#eef3f3; --ink:#14262b; --muted:#56696e; --line:#d2dedc;
+  --accent:#1c6676; --accent-ink:#ffffff; --accent-soft:#e1eff2;
+  --good:#1f7449; --good-bg:#e5f4ea; --bad:#b1372e; --bad-bg:#fbebe9; --hint:#9a5b00; --hint-bg:#fdf3e1;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e191c; --surface:#152428; --sunk:#1b2e33; --ink:#e2eceb; --muted:#9bb0b2; --line:#2a3e42;
+    --accent:#5fb7c9; --accent-ink:#0e191c; --accent-soft:#1d3a41;
+    --good:#72d09d; --good-bg:#16352a; --bad:#f08d81; --bad-bg:#3a1f1c; --hint:#f0b45c; --hint-bg:#3a2c14;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 120px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,5vw,34px);margin:4px 0 0;line-height:1.15}
+h2{font-size:20px;margin:0}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.howto{margin:0;padding-left:22px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.namerow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.namerow input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:1 1 220px;max-width:360px;min-width:0}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.kind{font-size:13px;color:var(--muted)}
+.mk{margin-left:auto;font-family:var(--mono);font-size:12px}
+.mk.good{color:var(--good)} .mk.bad{color:var(--bad)}
+.stem{margin:0;font-weight:600;font-size:17.5px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)} .opt.picked .k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-bg)} .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55} .opt:disabled{cursor:default}
+.opt .mark{font-size:12px;font-weight:700;color:var(--muted)}
+.tf{display:flex;gap:10px;flex-wrap:wrap} .tf .opt{grid-template-columns:minmax(0,1fr) auto;flex:1 1 140px}
+.gaptext{margin:0;line-height:2.4}
+select{font:inherit;font-size:16px;padding:4px 8px;border:1.5px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--ink);max-width:100%}
+select:disabled{opacity:1}
+select.right{border-color:var(--good);background:var(--good-bg)} select.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fix{font-size:13px;font-weight:700;color:var(--good);margin-left:4px}
+table.match{border-collapse:collapse;width:100%}
+table.match td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle}
+table.match td:first-child{width:60%}
+@media (max-width:560px){ table.match td{display:block;width:100%!important;border:0;padding:4px 0} table.match tr{display:block;border-bottom:1px solid var(--line);padding:8px 0} }
+.msg{border-radius:8px;padding:10px 14px;font-size:15px} .msg p{margin:0}
+.msg.good{background:var(--good-bg)} .msg.good b{color:var(--good)}
+.msg.bad{background:var(--bad-bg)} .msg.bad b{color:var(--bad)}
+.tq.is-right{border-left:4px solid var(--good)} .tq.is-part{border-left:4px solid var(--hint)} .tq.is-wrong{border-left:4px solid var(--bad)}
+.bar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.bar:empty{display:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:13.5px;color:var(--muted)}
+#result{border-top:4px solid var(--accent)}
+.big{font-size:44px;font-weight:800;line-height:1} .big small{font-size:18px;font-weight:600;color:var(--muted)}
+.areas{display:flex;flex-direction:column;gap:8px}
+.arow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(70px,1fr) 46px 120px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.abar{height:12px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);overflow:hidden} .abar i{display:block;height:100%}
+.arow.secure .abar i{background:var(--good)} .arow.review .abar i{background:var(--hint)} .arow.redo .abar i{background:var(--bad)}
+.ascore{font-family:var(--mono);font-size:14px;text-align:right}
+.lvl{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;justify-self:start}
+.lvl.secure{background:var(--good-bg);color:var(--good)} .lvl.review{background:var(--hint-bg);color:var(--hint)} .lvl.redo{background:var(--bad-bg);color:var(--bad)}
+@media (max-width:560px){ .arow{grid-template-columns:minmax(0,1fr) 46px} .arow .abar{grid-column:1/-1;grid-row:2} .arow .lvl{grid-column:1/-1} }
+ol.todo{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.tip{display:block;margin-top:3px;font-size:15px;background:var(--sunk);border-radius:8px;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">IGCSE Environmental Management 0680 · Energy</div>
+    <h1>Quiz: what affects the demand for energy?</h1>
+    <p class="sub">20 questions · 34 marks · transport, wealth, climate, population, industry, disruption, unreliable supply and scarcity</p>
+  </header>
+  <section class="card">
+    <ol class="howto">
+      <li>Answer every question. You can change your answers until you press <b>Check my answers</b>.</li>
+      <li>Some questions are worth more than one mark: one mark for each gap or match.</li>
+      <li>You will then see your score, the correct answers and which factors to revise.</li>
+    </ol>
+    <div class="namerow"><label for="name"><b>Your name</b></label><input id="name" type="text" autocomplete="name" placeholder="Type your name"></div>
+  </section>
+  <section class="card" id="result" hidden></section>
+  <div id="paper" style="display:flex;flex-direction:column;gap:16px"></div>
+  <div class="bar" id="bar"></div>
+</div>
+<script>
+/* ===== Factors (used for feedback) ===== */
+const FACTORS = {
+  transport:  { name: "Transport", tip: "More cars, buses, trains and planes, more roads and airports, and more deliveries all need more fuel or electricity." },
+  wealth:     { name: "Personal and national wealth", tip: "Wealthier people and countries use more appliances, vehicles, heating, cooling and industry. A weaker economy means less manufacturing and transport, so demand falls." },
+  climate:    { name: "Climate", tip: "Cold climates need more heating; hot climates need more air conditioning. Extreme weather increases both." },
+  population: { name: "Human population size", tip: "More people need more housing, transport, electricity, food production and public services such as hospitals and schools." },
+  industry:   { name: "Industry", tip: "Manufacturing and heavy industry need continuous power. As a country develops, industry grows and energy demand rises." },
+  disruption: { name: "Disruption to supply", tip: "Natural disasters and political conflict can damage supply or cause shortages. People switch to backup generators, and demand rises elsewhere." },
+  unreliable: { name: "Unreliable supply", tip: "Where power cuts are common, people use generators (extra fuel), store spare fuel and batteries, and businesses use several energy sources." },
+  scarcity:   { name: "Scarcity of resources", tip: "When resources run short, countries extract more, search for new reserves (which uses energy) and turn to alternatives such as renewables or imports." }
+};
+
+/* ===== Questions. MCQ / TF: correct answer listed first (shuffled on screen). Gap/match: each item has its own answer. ===== */
+const QUIZ = [
+ { t: "mcq", f: "transport", q: "Which change would increase a country's energy demand for transport the most?",
+   o: ["More people driving cars and travelling by plane", "More people working from home instead of commuting", "More people cycling to school and to work each day", "Fewer goods being delivered to people's homes"],
+   x: "Cars and planes need large amounts of fuel. Working from home, cycling and fewer deliveries all reduce transport energy use." },
+ { t: "mcq", f: "wealth", q: "Why do high-income countries usually use more energy per person than low-income countries?",
+   o: ["People own more appliances and vehicles and live in larger homes", "High-income countries always have much colder climates than others", "High-income countries have much smaller populations", "High-income countries use only renewable energy"],
+   x: "Wealth means more electrical appliances, heating and cooling, cars and larger homes, as well as more industry and technology." },
+ { t: "mcq", f: "wealth", q: "During an economic recession (a weaker economy), a country's energy demand usually…",
+   o: ["falls, because there is less manufacturing and transport of goods", "rises, because people spend much more time at home using appliances", "stays exactly the same, because people still need electricity", "rises, because the country buys more foreign energy supplies"],
+   x: "A weaker economy means less manufacturing, less transport of goods and less buying of foreign energy, so less energy is used." },
+ { t: "mcq", f: "climate", q: "Mauritius has hot, humid summers. Which use of energy rises the most during a heatwave?",
+   o: ["Air conditioning", "Home heating", "Street lighting at night", "Snow clearing"],
+   x: "Hot weather increases electricity demand for air conditioning and cooling." },
+ { t: "mcq", f: "population", q: "A country's population grows quickly. Which of these is NOT a reason why its energy demand rises?",
+   o: ["Each person uses less electricity at home", "More homes need to be built and supplied with power", "More food must be grown and transported", "More schools and hospitals are needed"],
+   x: "More people means more housing, food production, transport and public services. Each person using less would lower demand, not raise it." },
+ { t: "mcq", f: "industry", q: "Which country is likely to have the highest energy demand per person?",
+   o: ["One with lots of steelworks and factories", "One where most people grow their own food", "One whose economy is mainly small-scale fishing", "One with very little manufacturing of any kind"],
+   x: "Heavy industry and manufacturing need large amounts of continuous power." },
+ { t: "mcq", f: "disruption", q: "A cyclone damages a power station. How can this increase energy demand in other ways?",
+   o: ["People and businesses switch on backup generators", "Everyone stops using electricity for good", "The damaged power station starts producing more energy", "Damaged power lines carry more electricity"],
+   x: "When supply is disrupted, people use backup generators, which use extra fuel, and demand shifts to other sources." },
+ { t: "mcq", f: "unreliable", q: "Why do areas with frequent power cuts often use more energy overall?",
+   o: ["They run diesel generators, which need extra fuel", "Power cuts mean that everyone uses less electricity", "Power cuts stop all transport from moving", "Generators make electricity without any fuel"],
+   x: "Unreliable supply means relying on generators, storing spare fuel and batteries, and businesses using several energy sources." },
+ { t: "mcq", f: "scarcity", q: "As a country's oil reserves run low, its energy use can actually rise. Why?",
+   o: ["More energy is used to search for and extract hard-to-reach oil", "Oil becomes much cheaper, so people start to buy much more of it", "Scarce oil releases more energy when it is burned", "The country can no longer use any form of energy"],
+   x: "Searching for new reserves and extracting more from difficult places uses extra energy." },
+ { t: "mcq", f: "wealth", q: "Which of these would usually DECREASE a country's energy demand?",
+   o: ["An economic recession", "Rapid population growth", "Opening new steelworks", "Building a new airport"],
+   x: "A recession means less manufacturing and transport. The others all increase demand." },
+ { t: "tf", f: "transport", q: "The growth of online shopping and home deliveries can increase the energy used for transport.", a: true,
+   x: "True. More deliveries mean more vans and lorries on the road, using more fuel." },
+ { t: "tf", f: "climate", q: "Only cold climates increase energy demand.", a: false,
+   x: "False. Cold climates need heating, but hot climates need air conditioning, which also uses a lot of electricity." },
+ { t: "tf", f: "wealth", q: "A weaker economy usually increases a country's energy demand.", a: false,
+   x: "False. A weaker economy means less manufacturing, less transport of goods and less energy bought from abroad." },
+ { t: "tf", f: "disruption", q: "Political conflict between countries can cause shortages of oil and gas.", a: true,
+   x: "True. Conflict can cut off oil and gas supplies, causing shortages." },
+ { t: "tf", f: "scarcity", q: "When fossil fuels become scarce, demand for renewable energy can increase.", a: true,
+   x: "True. Scarcity pushes countries towards alternatives such as renewables or imported fuel." },
+ { t: "gap", f: "industry", q: "Complete the sentences about industry.",
+   text: "As a country develops, its {0} expands. Factories and machinery need {1} power, so the country's energy demand {2}.",
+   gaps: [["industry", "tourism", "farming"], ["continuous", "occasional", "free"], ["rises", "falls", "stays the same"]],
+   x: "As a country develops, industry expands. Factories need continuous power, so energy demand rises." },
+ { t: "gap", f: "unreliable", q: "Complete the sentences about unreliable supply.",
+   text: "Where the electricity supply is {0}, people rely on {1}, which need extra {2}. They may also store spare fuel or {3}.",
+   gaps: [["unreliable", "reliable", "renewable"], ["generators", "solar panels", "wind turbines"], ["fuel", "sunlight", "water"], ["batteries", "food", "water"]],
+   x: "Unreliable supply means relying on generators that need extra fuel, and storing spare fuel or batteries." },
+ { t: "gap", f: "population", q: "Complete the sentences about population size.",
+   text: "A larger population needs more {0}, transport and electricity. It also needs more {1}, which uses energy for machinery. More people also means more public services such as {2} and {3}.",
+   gaps: [["housing", "holidays", "forests"], ["food production", "tourism", "mining"], ["hospitals", "beaches", "deserts"], ["schools", "volcanoes", "reefs"]],
+   x: "More people need more housing, food production (using machinery) and public services such as hospitals and schools." },
+ { t: "match", q: "Match each situation to the factor affecting energy demand.",
+   items: [["A new international airport opens.", "transport"], ["A heatwave lasts for two weeks.", "climate"], ["An earthquake damages a gas pipeline.", "disruption"], ["A family buys a second car and a large fridge after a pay rise.", "wealth"]],
+   x: "Airport → transport · heatwave → climate · earthquake → disruption to supply · pay rise → personal wealth." },
+ { t: "match", q: "Match each situation to the factor affecting energy demand.",
+   items: [["A large new steelworks is built.", "industry"], ["The power goes off most evenings, so shops run generators.", "unreliable"], ["The country's coal mines are running out.", "scarcity"], ["The country's population doubles in 30 years.", "population"]],
+   x: "Steelworks → industry · regular power cuts → unreliable supply · coal running out → scarcity · population doubles → population size." }
+];
+
+/* ===== Engine ===== */
+const KEY = "igcse-em-energy-demand-quiz-v1";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LET = "ABCD";
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const marksOf = q => q.t === "gap" ? q.gaps.length : q.t === "match" ? q.items.length : 1;
+const TOTAL = QUIZ.reduce((s, q) => s + marksOf(q), 0);
+const FKEYS = Object.keys(FACTORS);
+
+function dealPositions(n) { // correct MCQ letter spread evenly, never 3 in a row
+  for (let t = 0; t < 500; t++) { let bag = []; while (bag.length < n) bag = bag.concat(shuffle([0, 1, 2, 3])); bag = bag.slice(0, n);
+    if (!bag.some((v, i) => i >= 2 && v === bag[i - 1] && v === bag[i - 2])) return bag; }
+  return [...Array(n).keys()].map(i => i % 4);
+}
+function newPaper() {
+  const mcqs = QUIZ.filter(q => q.t === "mcq").length, pos = dealPositions(mcqs); let k = 0;
+  return {
+    orders: QUIZ.map(q => {
+      if (q.t === "mcq") { const rest = shuffle([1, 2, 3]); rest.splice(pos[k++], 0, 0); return rest; }
+      if (q.t === "gap") return q.gaps.map(g => shuffle(g.map((_, i) => i)));
+      if (q.t === "match") return shuffle(FKEYS);
+      return null;
+    }),
+    ans: {}, done: false, name: ""
+  };
+}
+let S = null;
+try { const raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw); } catch (e) {}
+if (!S || !S.orders || S.orders.length !== QUIZ.length) S = newPaper();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* score one question → {got, of, perFactor:[[factor,got,of]...]} */
+function scoreQ(q, i) {
+  const a = S.ans[i];
+  if (q.t === "mcq") { const g = a === 0 ? 1 : 0; return { got: g, of: 1, pf: [[q.f, g, 1]] }; }
+  if (q.t === "tf") { const g = a === q.a ? 1 : 0; return { got: g, of: 1, pf: [[q.f, g, 1]] }; }
+  if (q.t === "gap") { const arr = a || []; const g = q.gaps.reduce((s, _, k) => s + (arr[k] === 0 ? 1 : 0), 0); return { got: g, of: q.gaps.length, pf: [[q.f, g, q.gaps.length]] }; }
+  const arr = a || []; let g = 0; const pf = q.items.map(([_, f], k) => { const ok = arr[k] === f ? 1 : 0; g += ok; return [f, ok, 1]; });
+  return { got: g, of: q.items.length, pf };
+}
+function answered(q, i) {
+  const a = S.ans[i];
+  if (q.t === "gap") return Array.isArray(a) && q.gaps.every((_, k) => a[k] !== undefined && a[k] !== null);
+  if (q.t === "match") return Array.isArray(a) && q.items.every((_, k) => !!a[k]);
+  return a !== undefined && a !== null;
+}
+
+function renderQ(q, i) {
+  const done = S.done, a = S.ans[i], ord = S.orders[i];
+  const kindName = { mcq: "Multiple choice", tf: "True or false", gap: "Fill in the gaps", match: "Matching" }[q.t];
+  const sc = done ? scoreQ(q, i) : null;
+  const tagF = q.f ? `<span class="tag">${esc(FACTORS[q.f].name)}</span>` : `<span class="tag">Mixed factors</span>`;
+  let body = "";
+  if (q.t === "mcq") {
+    body = `<div class="opts" role="radiogroup" aria-label="Question ${i + 1}">${ord.map((oi, p) => {
+      let cls = "", mark = "";
+      if (done) { if (oi === 0) { cls = "right"; mark = a === 0 ? "Correct" : "Answer"; } else if (oi === a) { cls = "wrong"; mark = "Your answer"; } else cls = "dim"; }
+      else if (oi === a) cls = "picked";
+      return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${oi === a}" data-q="${i}" data-v="${oi}" ${done ? "disabled" : ""}><span class="k">${LET[p]}</span><span>${esc(q.o[oi])}</span><span class="mark">${mark}</span></button>`; }).join("")}</div>`;
+  } else if (q.t === "tf") {
+    body = `<div class="opts tf" role="radiogroup" aria-label="Question ${i + 1}">${[true, false].map(v => {
+      let cls = "", mark = "";
+      if (done) { if (v === q.a) { cls = "right"; mark = a === q.a ? "Correct" : "Answer"; } else if (v === a) { cls = "wrong"; mark = "Your answer"; } else cls = "dim"; }
+      else if (v === a) cls = "picked";
+      return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === a}" data-q="${i}" data-v="${v}" ${done ? "disabled" : ""}><span><b>${v ? "True" : "False"}</b></span><span class="mark">${mark}</span></button>`; }).join("")}</div>`;
+  } else if (q.t === "gap") {
+    const arr = a || [];
+    body = `<p class="gaptext">${esc(q.text).replace(/\{(\d+)\}/g, (_, k) => { k = +k;
+      const v = arr[k], ok = done && v === 0;
+      const sel = `<select data-q="${i}" data-k="${k}" aria-label="Gap ${k + 1}" class="${done ? (ok ? "right" : "wrong") : ""}" ${done ? "disabled" : ""}><option value="">choose…</option>${ord[k].map(oi => `<option value="${oi}" ${v === oi ? "selected" : ""}>${esc(q.gaps[k][oi])}</option>`).join("")}</select>`;
+      return sel + (done && !ok ? `<span class="fix">→ ${esc(q.gaps[k][0])}</span>` : ""); })}</p>`;
+  } else {
+    const arr = a || [];
+    body = `<table class="match"><tbody>${q.items.map(([s, f], k) => { const v = arr[k], ok = done && v === f;
+      return `<tr><td>${esc(s)}</td><td><select data-q="${i}" data-k="${k}" aria-label="Factor for: ${esc(s)}" class="${done ? (ok ? "right" : "wrong") : ""}" ${done ? "disabled" : ""}><option value="">choose a factor…</option>${ord.map(fk => `<option value="${fk}" ${v === fk ? "selected" : ""}>${esc(FACTORS[fk].name)}</option>`).join("")}</select>${done && !ok ? `<span class="fix">→ ${esc(FACTORS[f].name)}</span>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  let res = "";
+  if (done) { const full = sc.got === sc.of; res = `<div class="msg ${full ? "good" : "bad"}"><p><b>${full ? "Correct." : sc.got ? "Partly correct." : "Not this time."}</b> ${esc(q.x)}</p></div>`; }
+  const cls = done ? (sc.got === sc.of ? "is-right" : sc.got ? "is-part" : "is-wrong") : "";
+  return `<section class="card tq ${cls}" id="q${i}">
+    <div class="qhead"><b>Question ${i + 1}</b><span class="kind">${kindName}</span>${tagF}${done ? `<span class="mk ${sc.got === sc.of ? "good" : "bad"}">${sc.got}/${sc.of}</span>` : `<span class="mk">${marksOf(q)} mark${marksOf(q) > 1 ? "s" : ""}</span>`}</div>
+    <p class="stem">${esc(q.q)}</p>${body}${res}</section>`;
+}
+
+function render() {
+  $("#paper").innerHTML = QUIZ.map(renderQ).join("");
+  $("#paper").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.q, q = QUIZ[i];
+    S.ans[i] = q.t === "tf" ? b.dataset.v === "true" : +b.dataset.v; save(); render(); }));
+  $("#paper").querySelectorAll("select").forEach(s => s.addEventListener("change", () => {
+    const i = +s.dataset.q, k = +s.dataset.k, q = QUIZ[i];
+    const arr = Array.isArray(S.ans[i]) ? S.ans[i] : [];
+    arr[k] = s.value === "" ? null : (q.t === "gap" ? +s.value : s.value);
+    S.ans[i] = arr; save(); renderBar(); }));
+  renderBar(); renderResult();
+  const nm = $("#name"); nm.value = S.name || ""; nm.disabled = S.done;
+}
+
+function renderBar() {
+  const bar = $("#bar");
+  if (S.done) { bar.innerHTML = ""; return; }
+  const n = QUIZ.filter((q, i) => answered(q, i)).length;
+  bar.innerHTML = `<div><b>${n}</b> of ${QUIZ.length} questions answered</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="submit">Check my answers</button><span class="note" id="warn"></span></div>`;
+  let armed = false;
+  $("#submit").addEventListener("click", () => {
+    const left = QUIZ.filter((q, i) => !answered(q, i)).length;
+    if (left && !armed) { armed = true; $("#warn").textContent = `${left} question${left > 1 ? "s are" : " is"} not finished. Click again to check anyway.`;
+      const first = QUIZ.findIndex((q, i) => !answered(q, i)); $("#q" + first).scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    S.done = true; S.when = new Date().toISOString(); save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function renderResult() {
+  const r = $("#result");
+  if (!S.done) { r.hidden = true; return; }
+  let got = 0; const per = {}; FKEYS.forEach(k => per[k] = [0, 0]);
+  QUIZ.forEach((q, i) => { const s = scoreQ(q, i); got += s.got; s.pf.forEach(([f, g, o]) => { per[f][0] += g; per[f][1] += o; }); });
+  const pct = Math.round(got / TOTAL * 100);
+  const rows = FKEYS.map(k => { const [g, o] = per[k], p = o ? g / o : 1; return { k, g, o, p, lvl: p >= 0.8 ? "secure" : p >= 0.5 ? "review" : "redo" }; });
+  const label = { secure: "Secure", review: "Review", redo: "Go over again" };
+  const weak = rows.filter(x => x.lvl !== "secure").sort((a, b) => a.p - b.p);
+  const when = S.when ? new Date(S.when).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "";
+  r.hidden = false;
+  r.innerHTML = `<div class="eyebrow">Your result</div>
+    <div class="big">${got}<small> / ${TOTAL} marks (${pct}%)</small></div>
+    <p class="note" style="margin:0">${S.name ? `<b>${esc(S.name)}</b> · ` : ""}${when}</p>
+    <h2>Score for each factor</h2>
+    <div class="areas">${rows.map(x => `<div class="arow ${x.lvl}"><b>${esc(FACTORS[x.k].name)}</b><div class="abar" aria-hidden="true"><i style="width:${Math.round(x.p * 100)}%"></i></div><div class="ascore">${x.g}/${x.o}</div><span class="lvl ${x.lvl}">${label[x.lvl]}</span></div>`).join("")}</div>
+    ${weak.length ? `<h2>What to go over again</h2><ol class="todo">${weak.map(x => `<li><b>${esc(FACTORS[x.k].name)}</b> (${x.g}/${x.o})<span class="tip">${esc(FACTORS[x.k].tip)}</span></li>`).join("")}</ol>`
+      : `<p class="msg good" style="margin:0"><b>Excellent: every factor is secure.</b></p>`}
+    <p class="note" style="margin:0">Secure = 80% or more · Review = 50–79% · Go over again = below 50%. Take a screenshot of this box to send to your teacher, then scroll down to see every answer.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn ghost" id="again">Try again</button><span class="note" id="confirm"></span></div>`;
+  let armed = false;
+  $("#again").addEventListener("click", () => {
+    if (!armed) { armed = true; $("#confirm").textContent = "This clears your answers and shuffles the options. Click again to confirm."; return; }
+    const name = S.name; S = newPaper(); S.name = name; save(); render(); window.scrollTo({ top: 0 });
+  });
+}
+$("#name").addEventListener("input", e => { S.name = e.target.value.slice(0, 60); save(); });
+render();
+</script>
+</body>
+</html>
